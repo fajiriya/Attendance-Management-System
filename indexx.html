@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducarePro | Attendance Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginSection">
+        <div class="login-card">
+            <h2>Teacher Login</h2>
+            <p>Access the attendance management dashboard</p>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="admin_username" value="admin">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" value="1234">
+            </div>
+
+            <button class="btn btn-primary" onclick="login()">Sign In To Dashboard</button>
+        </div>
+    </section>
+
+    <!-- MAIN SYSTEM LAYOUT -->
+    <div id="mainSection" style="display:none;">
+        <sidebar>
+            <div class="logo">
+                <i data-lucide="graduation-cap"></i>
+                EduCare <span>Pro</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active" onclick="switchView('dashboard')">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </li>
+                <li class="nav-item" onclick="switchView('attendance')">
+                    <i data-lucide="calendar-check"></i> Attendance
+                </li>
+                <li class="nav-item" onclick="switchView('students')">
+                    <i data-lucide="users"></i> Students
+                </li>
+            </ul>
+
+            <div class="nav-item" onclick="logout()" style="margin-top: auto; color: var(--danger);">
+                <i data-lucide="log-out"></i> Logout
+            </div>
+        </sidebar>
+
+        <main>
+            <!-- DASHBOARD VIEW -->
+            <section id="dashboardView">
+                <div class="header-row">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p style="color: var(--text-secondary);">Overview of your class attendance</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Students</div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                    </div>
+                    <div class="stat-card present">
+                        <div class="stat-label">Present Today</div>
+                        <div class="stat-value" id="presentCount">0</div>
+                    </div>
+                    <div class="stat-card absent">
+                        <div class="stat-label">Absent Today</div>
+                        <div class="stat-value" id="absentCount">0</div>
+                    </div>
+                    <div class="stat-card percent">
+                        <div class="stat-label">Attendance Rate</div>
+                        <div class="stat-value" id="attendancePercent">0%</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Weekly Trends</h3>
+                    <canvas id="attendanceChart" height="100"></canvas>
+                </div>
+            </section>
+
+            <!-- ATTENDANCE VIEW -->
+            <section id="attendanceView" style="display:none;">
+                <div class="header-row">
+                    <div>
+                        <h1>Mark Attendance</h1>
+                        <p style="color: var(--text-secondary);">Select date to record attendance</p>
+                    </div>
+                    <input type="date" id="attendanceDate" style="width: auto;">
+                </div>
+
+                <div class="content-card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Student Roster</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="markAllPresent()">Mark All Present</button>
+                    </div>
+                    <table id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceList">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                    <div style="margin-top: 2rem;">
+                        <button class="btn btn-primary" onclick="saveAttendance()">Submit Attendance</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENTS VIEW -->
+            <section id="studentsView" style="display:none;">
+                <div class="header-row">
+                    <div>
+                        <h1>Student Management</h1>
+                        <p style="color: var(--text-secondary);">Add or manage your student roster</p>
+                    </div>
+                </div>
+
+                <div class="content-card" style="max-width: 500px; margin-bottom: 2rem;">
+                    <h3>Add New Student</h3>
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <input type="text" id="studentIdNo" placeholder="Enter ID Number (e.g., CS001)" style="margin-bottom: 1rem;">
+                        <input type="text" id="studentName" placeholder="Enter Full Name">
+                    </div>
+                    <button class="btn btn-primary" onclick="addStudent()">Add Student</button>
+                </div>
+
+                <div class="content-card">
+                    <h3>Current Roll</h3>
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID Number</th>
+                                <th>Name</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentList">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
